@@ -5,46 +5,153 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Primavera para ti</title>
     <style>
-        :root { --cielo: #87CEEB; --nube: #ffffff; }
-        body { margin: 0; background: var(--cielo); height: 100vh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Arial', sans-serif; }
+        :root { 
+            --cielo: #87CEEB; 
+            --nube: #ffffff; 
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            margin: 0; 
+            background: linear-gradient(135deg, #87CEEB 0%, #E0F6FF 100%);
+            height: 100vh; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            font-family: 'Arial', sans-serif;
+            position: relative;
+        }
 
         /* Nubes animadas */
-        .nube { position: absolute; background: var(--nube); width: 100px; height: 40px; border-radius: 20px; animation: flotar 10s infinite linear; }
-        @keyframes flotar { 0% { left: -150px; } 100% { left: 110%; } }
+        .nube { 
+            position: absolute; 
+            background: var(--nube); 
+            width: 100px; 
+            height: 40px; 
+            border-radius: 20px; 
+            animation: flotar 20s infinite linear; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        @keyframes flotar { 
+            0% { left: -150px; } 
+            100% { left: 100vw; } 
+        }
 
         /* El Lobito (minimalista) */
-        .lobito { width: 60px; height: 60px; background: #6b4f4f; border-radius: 50% 50% 20% 20%; position: relative; margin-bottom: 20px; }
-        .lobito::before { content: '🐺'; font-size: 40px; position: absolute; top: 10px; left: 10px; }
+        .lobito { 
+            width: 80px; 
+            height: 80px; 
+            background: #8B6F47; 
+            border-radius: 50% 50% 45% 45%; 
+            position: relative; 
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
 
         /* La Carta */
-        .carta { background: rgba(255,255,255,0.9); padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); text-align: center; max-width: 80%; transition: transform 0.5s; }
+        .carta { 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); 
+            text-align: center; 
+            max-width: 90%;
+            width: 400px;
+            animation: aparecer 1s ease-in-out;
+            z-index: 10;
+        }
+        
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .carta h1 {
+            color: #E91E63;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .carta p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .carta i {
+            color: #E91E63;
+            font-size: 14px;
+        }
         
         /* Flores que aparecen */
-        .flor { position: absolute; font-size: 30px; cursor: pointer; }
+        .flor { 
+            position: fixed; 
+            font-size: 40px;
+            pointer-events: none;
+            animation: caer 3s ease-in forwards;
+            user-select: none;
+        }
+        
+        @keyframes caer {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotateZ(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100px) rotateZ(360deg);
+            }
+        }
     </style>
 </head>
 <body>
-
     <div class="nube" style="top: 10%;"></div>
-    <div class="nube" style="top: 20%; animation-delay: 2s;"></div>
+    <div class="nube" style="top: 20%; animation-delay: 5s;"></div>
+    <div class="nube" style="top: 30%; animation-delay: 10s;"></div>
 
-    <div class="lobito"></div>
+    <div class="lobito">🐺</div>
 
     <div class="carta">
         <h1>Primavera en mi corazón 🌸</h1>
         <p>Tu amor es como la primavera: hace que todo florezca donde antes solo había silencio. Aquí te dejo un jardín para que lo cuides conmigo.</p>
-        <p><i>Toca la pantalla para plantar flores.</i></p>
+        <p><i>✨ Toca la pantalla para plantar flores ✨</i></p>
     </div>
 
     <script>
+        // Array de flores para variedades
+        const flores = ['🌸', '🌼', '🌻', '🌷', '🌹', '💐'];
+        
         // Lógica para que al tocar la pantalla aparezcan flores
         document.body.addEventListener('click', (e) => {
             const flor = document.createElement('div');
             flor.className = 'flor';
-            flor.innerText = '🌸';
+            flor.innerText = flores[Math.floor(Math.random() * flores.length)];
             flor.style.left = e.clientX + 'px';
             flor.style.top = e.clientY + 'px';
             document.body.appendChild(flor);
+            
+            // Remover la flor después de la animación
+            setTimeout(() => {
+                flor.remove();
+            }, 3000);
         });
     </script>
 </body>
